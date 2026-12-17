@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="apple-mobile-web-app-title" content="instap">
-    <link rel="icon" href="https://tc.lqay.cn/LightPicture/2026/03/5f64e0f0f361e19c.png">
+    <link rel="icon" href="./photos/TX.png">
     <title>永久引导页</title>
     <link href="assets/m.css" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="assets/style.css">
@@ -517,7 +517,7 @@
         
         // ========== 背景图双图层切换 ==========
         (function() {
-            const API_BASE = "https://www.dmoe.cc/random.php?";
+            const API_BASE = "./photos/bj.png?";
             const layer1 = document.getElementById('bgLayer1');
             const layer2 = document.getElementById('bgLayer2');
             
@@ -577,7 +577,7 @@
                 currentLayer.style.opacity = '1';
                 nextLayer.style.opacity = '0';
                 preloadNext();
-                intervalId = setInterval(performSwitch, 5000);
+                intervalId = null;
             };
             firstImg.onerror = () => { 
                 setTimeout(() => { 
@@ -585,7 +585,7 @@
                     new Image().onload = () => { 
                         currentLayer.style.backgroundImage = `url("${retry}")`; 
                         preloadNext(); 
-                        intervalId = setInterval(performSwitch, 5000); 
+                        intervalId = null; 
                     }; 
                     new Image().src = retry; 
                 }, 1000); 
@@ -597,7 +597,7 @@
         
         // ========== Banner 双图层切换 - 修复图片溢出 ==========
         (function() {
-            const API_BASE = "https://www.dmoe.cc/random.php?";
+            const API_BASE = "./photos/bj.png?";
             const layer1 = document.getElementById('bannerLayer1');
             const layer2 = document.getElementById('bannerLayer2');
             const layersContainer = document.getElementById('bannerLayers');
@@ -680,7 +680,7 @@
                 currentLayer.style.opacity = '1';
                 nextLayer.style.opacity = '0';
                 preloadNext();
-                intervalId = setInterval(performSwitch, 3000);
+                intervalId = null;
             };
             firstImg.onerror = () => {
                 setTimeout(() => {
@@ -688,7 +688,7 @@
                     new Image().onload = () => {
                         currentLayer.style.backgroundImage = `url("${retry}")`;
                         preloadNext();
-                        intervalId = setInterval(performSwitch, 3000);
+                        intervalId = null;
                     };
                     new Image().src = retry;
                 }, 1000);
