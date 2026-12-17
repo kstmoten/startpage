@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<? ob_start();?>
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8">
@@ -516,7 +515,7 @@
         
         // ========== 背景图双图层切换 ==========
         (function() {
-            const API_BASE = "https://api.lqay.cn/api/zxsjt/?cat=heng";
+            const API_BASE = "./photos/bj.png?";
             const layer1 = document.getElementById('bgLayer1');
             const layer2 = document.getElementById('bgLayer2');
             
@@ -576,7 +575,7 @@
                 currentLayer.style.opacity = '1';
                 nextLayer.style.opacity = '0';
                 preloadNext();
-                intervalId = setInterval(performSwitch, 5000);
+                intervalId = null;
             };
             firstImg.onerror = () => { 
                 setTimeout(() => { 
@@ -584,7 +583,7 @@
                     new Image().onload = () => { 
                         currentLayer.style.backgroundImage = `url("${retry}")`; 
                         preloadNext(); 
-                        intervalId = setInterval(performSwitch, 5000); 
+                        intervalId = null; 
                     }; 
                     new Image().src = retry; 
                 }, 1000); 
