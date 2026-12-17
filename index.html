@@ -63,6 +63,7 @@
             height: 100%;
             z-index: -1;
             overflow: hidden;
+            background: #1f2937 url("./photos/bj.png") center center / cover no-repeat;
         }
         
         .bg-layer {
@@ -132,6 +133,7 @@
             border-radius: 16px;
             overflow: hidden;  /* 关键：这里裁剪图片，防止图片溢出到容器外 */
             z-index: 1;
+            background: #1f2937 url("./photos/bj.png") center center / cover no-repeat;
         }
         
         .banner-layer {
@@ -515,7 +517,7 @@
         
         // ========== 背景图双图层切换 ==========
         (function() {
-            const API_BASE = "./photos/bj.png?";
+            const API_BASE = "https://www.dmoe.cc/random.php?";
             const layer1 = document.getElementById('bgLayer1');
             const layer2 = document.getElementById('bgLayer2');
             
@@ -575,7 +577,7 @@
                 currentLayer.style.opacity = '1';
                 nextLayer.style.opacity = '0';
                 preloadNext();
-                intervalId = null;
+                intervalId = setInterval(performSwitch, 5000);
             };
             firstImg.onerror = () => { 
                 setTimeout(() => { 
@@ -583,7 +585,7 @@
                     new Image().onload = () => { 
                         currentLayer.style.backgroundImage = `url("${retry}")`; 
                         preloadNext(); 
-                        intervalId = null; 
+                        intervalId = setInterval(performSwitch, 5000); 
                     }; 
                     new Image().src = retry; 
                 }, 1000); 
@@ -595,7 +597,7 @@
         
         // ========== Banner 双图层切换 - 修复图片溢出 ==========
         (function() {
-            const API_BASE = "https://api.lqay.cn/api/zxsjt/?cat=heng";
+            const API_BASE = "https://www.dmoe.cc/random.php?";
             const layer1 = document.getElementById('bannerLayer1');
             const layer2 = document.getElementById('bannerLayer2');
             const layersContainer = document.getElementById('bannerLayers');
