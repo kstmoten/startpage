@@ -515,9 +515,22 @@
             } 
         });
         
+        const ACG_API_URL = "https://v2.xxapi.cn/api/randomAcgPic?type=pc";
+        const LOCAL_BG_URL = "./photos/bj.png";
+
+        async function fetchAcgImageUrl() {
+            try {
+                const response = await fetch(ACG_API_URL + "&_t=" + Date.now(), { cache: "no-store" });
+                const data = await response.json();
+                if (data && data.code === 200 && data.data) return data.data;
+            } catch (error) {
+                console.warn("ACG 图片接口请求失败，使用本地兜底图：", error);
+            }
+            return LOCAL_BG_URL;
+        }
+
         // ========== 背景图双图层切换 ==========
-        (function() {
-            const API_BASE = "./photos/bj.png?";
+        (async function() {
             const layer1 = document.getElementById('bgLayer1');
             const layer2 = document.getElementById('bgLayer2');
             
@@ -527,15 +540,11 @@
             let preloadedUrl = null;
             let intervalId = null;
             
-            function buildUrl() {
-                return API_BASE + "&_t=" + Date.now() + "&_rand=" + Math.random().toString(36).substring(2, 10);
-            }
-            
-            function preloadNext() {
-                const url = buildUrl();
+            async function preloadNext() {
+                const url = await fetchAcgImageUrl();
                 const img = new Image();
                 img.onload = () => { preloadedUrl = url; };
-                img.onerror = () => { preloadedUrl = null; };
+                img.onerror = () => { preloadedUrl = LOCAL_BG_URL; };
                 img.src = url;
             }
             
@@ -570,22 +579,22 @@
                 preloadNext();
             }
             
-            const firstUrl = buildUrl();
+            const firstUrl = await fetchAcgImageUrl();
             const firstImg = new Image();
             firstImg.onload = () => {
                 currentLayer.style.backgroundImage = `url("${firstUrl}")`;
                 currentLayer.style.opacity = '1';
                 nextLayer.style.opacity = '0';
                 preloadNext();
-                intervalId = null;
+                intervalId = setInterval(performSwitch, 5000);
             };
             firstImg.onerror = () => { 
                 setTimeout(() => { 
-                    const retry = buildUrl(); 
+                    const retry = LOCAL_BG_URL;
                     new Image().onload = () => { 
                         currentLayer.style.backgroundImage = `url("${retry}")`; 
                         preloadNext(); 
-                        intervalId = null; 
+                        intervalId = setInterval(performSwitch, 5000); 
                     }; 
                     new Image().src = retry; 
                 }, 1000); 
@@ -596,8 +605,7 @@
         })();
         
         // ========== Banner 双图层切换 - 修复图片溢出 ==========
-        (function() {
-            const API_BASE = "./photos/bj.png?";
+        (async function() {
             const layer1 = document.getElementById('bannerLayer1');
             const layer2 = document.getElementById('bannerLayer2');
             const layersContainer = document.getElementById('bannerLayers');
@@ -609,15 +617,11 @@
             let intervalId = null;
             let slideDirection = 'left-to-right';
             
-            function buildUrl() {
-                return API_BASE + "&_t=" + Date.now() + "&_rand=" + Math.random().toString(36).substring(2, 10);
-            }
-            
-            function preloadNext() {
-                const url = buildUrl();
+            async function preloadNext() {
+                const url = await fetchAcgImageUrl();
                 const img = new Image();
                 img.onload = () => { preloadedUrl = url; };
-                img.onerror = () => { preloadedUrl = null; };
+                img.onerror = () => { preloadedUrl = LOCAL_BG_URL; };
                 img.src = url;
             }
             
@@ -672,7 +676,7 @@
                 preloadNext();
             }
             
-            const firstUrl = buildUrl();
+            const firstUrl = await fetchAcgImageUrl();
             const firstImg = new Image();
             firstImg.onload = () => {
                 currentLayer.style.backgroundImage = `url("${firstUrl}")`;
@@ -680,15 +684,15 @@
                 currentLayer.style.opacity = '1';
                 nextLayer.style.opacity = '0';
                 preloadNext();
-                intervalId = null;
+                intervalId = setInterval(performSwitch, 5000);
             };
             firstImg.onerror = () => {
                 setTimeout(() => {
-                    const retry = buildUrl();
+                    const retry = LOCAL_BG_URL;
                     new Image().onload = () => {
                         currentLayer.style.backgroundImage = `url("${retry}")`;
                         preloadNext();
-                        intervalId = null;
+                        intervalId = setInterval(performSwitch, 5000);
                     };
                     new Image().src = retry;
                 }, 1000);

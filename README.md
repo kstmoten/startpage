@@ -81,10 +81,11 @@ API配置
 项目使用了以下API接口（可根据需要替换）：
 
 用途	API地址
-背景图片	./photos/bj.png
-Banner图片	./photos/bj.png
+背景图片	https://v2.xxapi.cn/api/randomAcgPic?type=pc
+Banner图片	https://v2.xxapi.cn/api/randomAcgPic?type=pc
+加载失败兜底	./photos/bj.png
 图标	./photos/TX.png
-如需更换图片源，请修改JavaScript中的 API_BASE 变量。
+如需更换图片源，请修改JavaScript中的 ACG_API_URL 变量。
 
 📱 功能说明
 背景图切换
